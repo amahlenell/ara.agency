@@ -84,3 +84,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (max-width: 720px) {
   .redesign-pair, .website-process .process-grid { grid-template-columns: 1fr; }
 }
+
+.blog-cover { aspect-ratio: 3 / 2; }
+.article-cover { aspect-ratio: 5 / 2; margin: 0 0 clamp(24px, 5vw, 56px); }
+.blog-cover.photo-website-workspace img,
+.article-cover.photo-website-workspace img { object-position: center 80%; }
+@media (max-width: 620px) {
+  .article-cover { aspect-ratio: 3 / 2; }
+}
