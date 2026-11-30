@@ -56,3 +56,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .contact-photo img{object-position:50% 54%}
 @media(max-width:850px){.people-story .split{grid-template-columns:1fr 1fr}.people-story-photo{aspect-ratio:3/4}.service-photo{margin-top:30px}.service-photo .editorial-photo{max-height:400px}.service-photo figcaption{padding:16px;font-size:14px}.about-photo-grid{gap:18px}.about-photo-grid .editorial-photo{height:380px}.about-markets{grid-template-columns:.8fr 1.2fr}}
 @media(max-width:620px){.editorial-photo,.service-photo{border-radius:10px}.people-story .split,.about-markets{grid-template-columns:1fr}.people-story-photo{aspect-ratio:4/5;max-height:500px}.people-story .split-copy{padding:0}.service-photo{margin:0 0 15px}.service-photo .editorial-photo{aspect-ratio:5/4;max-height:none}.service-photo .photo-partnership img{object-position:50% 51%}.service-photo .photo-creative{aspect-ratio:3/2}.service-photo figcaption{padding:17px 18px}.about-photo-grid{grid-template-columns:1fr;gap:18px}.about-photo-grid .photo-team{height:auto;aspect-ratio:4/5}.about-photo-grid .about-collaboration{height:auto;aspect-ratio:3/2}.about-markets>.editorial-photo{position:static;aspect-ratio:5/4;max-height:350px}.contact-photo{height:230px;margin-top:28px}}
+
+
+/* Website portfolio and full-size before-and-after previews. */
+.website-hero h1 { max-width: 12ch; }
+.website-hero .hero-copy > p { max-width: 42ch; }
+#transformation { scroll-margin-top: 32px; }
+.redesign-card .project-visual { height: auto; aspect-ratio: 3 / 2; padding: 0; }
+.redesign-card .project-visual img,
+.redesign-pair img { display: block; width: 100%; height: auto; }
+.redesign-card .project-meta { display: block; }
+.redesign-card .text-link { display: inline-block; margin-top: 8px; }
+.redesign-index { padding-top: 12px; }
+.redesign-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.redesign-pair figure { margin: 0; min-width: 0; }
+.redesign-pair figcaption { font-weight: 700; margin: 0 0 10px; }
+.redesign-pair a { display: block; overflow: hidden; border: 1px solid #dcded6; border-radius: 10px; }
+.redesign-pair a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+.redesign-notes { padding-bottom: 28px; }
+.redesign-notes h2 { font-size: clamp(1.6rem, 3vw, 2.6rem); }
+.website-offers { align-items: center; }
+.website-offers picture { aspect-ratio: 3 / 2; }
+.website-offers h3 { margin: 24px 0 8px; }
+.website-offers .button { margin-top: 14px; }
+.website-process .process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 720px) {
+  .redesign-pair, .website-process .process-grid { grid-template-columns: 1fr; }
+}

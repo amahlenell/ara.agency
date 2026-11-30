@@ -2,6 +2,9 @@ import { esc } from './ui.mjs';
 
 // Supplied editorial photographs; these do not identify ARA staff or offices.
 const photos = {
+  "website-planning": {"alt":"People discussing a project around a table with notebooks and printed charts","width":1200,"height":801},
+  "community": {"alt":"Black-and-white street photograph of people walking across a bridge","width":1200,"height":1800},
+  "website-workspace": {"alt":"Laptop on a wooden desk beneath a planning board","width":1200,"height":1855},
   team: { alt: 'Four businesswomen reviewing documents together around a desk', width: 1200, height: 1800 },
   collaboration: { alt: 'An overhead view of people collaborating with laptops and notebooks around a table', width: 1200, height: 1800 },
   creative: { alt: 'A photograph being edited on a tablet beside camera lenses and a graphics tablet', width: 1200, height: 800 },
@@ -18,7 +21,7 @@ export function photo(key, { className = '', sizes = '(max-width: 620px) calc(10
 export const servicePhotos = {
   seo: 'partnership',
   geo: 'collaboration',
-  'web-design': 'creative',
+  'web-design': 'website-workspace',
   'social-media': 'creative',
   automation: 'collaboration',
   branding: 'creative',
