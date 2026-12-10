@@ -9,11 +9,93 @@ export const services = [
  {slug:'maintenance',name:'Website maintenance & support',short:'Maintenance',icon:'shield',intro:'Keep your digital home in good shape.',description:'Support your website after launch with agreed updates, monitoring and practical help. The right plan depends on the site and the systems it uses.',items:['Agreed content updates','Software updates where applicable','Backup and recovery planning','Form and link checks','Performance reviews','Support and improvement planning'],faq:['Is hosting included?','Hosting, domains, software subscriptions and response times are defined in your proposal. They are not automatically included in every maintenance plan.']}
 ];
 export const prices = [
- {name:'Website redesign',price:'R4,999',period:'once-off',text:'A fresh foundation for your digital presence.',features:['Discovery and agreed page plan','Responsive design','SEO foundations','Enquiry journey'],service:'web-design'},
- {name:'Website + automation',price:'R7,999',period:'once-off',text:'A better website. A smoother way to work.',features:['Website redesign scope','An agreed automation workflow','Integration testing','Practical handover'],service:'automation'},
- {name:'Social media essentials',price:'R1,499',period:'per month',text:'A consistent presence for a busy business.',features:['Agreed monthly content plan','Branded graphics and captions','Approval and scheduling','Monthly review'],service:'social-media'},
- {name:'Social + automation',price:'R2,999',period:'per month',text:'Consistent content with connected processes.',features:['Social media essentials scope','Agreed approval workflow','Scheduling support','Workflow review'],service:'automation'},
- {name:'Website maintenance',price:'R499',period:'per month',text:'Practical care after launch.',features:['Agreed update allowance','Routine website checks','Maintenance support','Improvement recommendations'],service:'maintenance'}
+  {
+    "name": "Starter website",
+    "price": "R2,500",
+    "period": "once-off",
+    "text": "Launch a professional online presence.",
+    "features": [
+      "One responsive page",
+      "WhatsApp, contact form and Google Maps",
+      "Basic SEO",
+      "Two revision rounds"
+    ],
+    "service": "web-design"
+  },
+  {
+    "name": "Business website",
+    "price": "R4,500",
+    "period": "once-off",
+    "text": "Our recommended package for growing businesses.",
+    "features": [
+      "Up to five pages; new design or redesign",
+      "Lead generation forms and social links",
+      "On-page SEO and Google Analytics setup",
+      "Three revision rounds"
+    ],
+    "service": "web-design"
+  },
+  {
+    "name": "Premium website",
+    "price": "R8,000+",
+    "period": "once-off",
+    "text": "A tailored experience for established businesses.",
+    "features": [
+      "Up to ten pages",
+      "Agreed booking or catalogue functionality",
+      "Conversion-focused pages and tracking",
+      "Advanced on-page SEO"
+    ],
+    "service": "web-design"
+  },
+  {
+    "name": "Website care",
+    "price": "R499",
+    "period": "per month",
+    "text": "Keep your website working after launch.",
+    "features": [
+      "Agreed minor content updates",
+      "Backups and routine checks",
+      "Security and performance monitoring"
+    ],
+    "service": "maintenance"
+  },
+  {
+    "name": "Website + automation",
+    "price": "R7,999",
+    "period": "once-off",
+    "text": "Connect your website to a practical workflow.",
+    "features": [
+      "Agreed website scope",
+      "One agreed automation workflow",
+      "Testing and handover"
+    ],
+    "service": "automation"
+  },
+  {
+    "name": "Social media management",
+    "price": "R1,500–R5,000",
+    "period": "per month",
+    "text": "Stay visible with consistent content.",
+    "features": [
+      "Agreed content plan and volume",
+      "Branded graphics and captions",
+      "Approval, scheduling and review"
+    ],
+    "service": "social-media"
+  },
+  {
+    "name": "Social + automation",
+    "price": "R2,999",
+    "period": "per month",
+    "text": "Connect content and approval processes.",
+    "features": [
+      "Social media essentials scope",
+      "Agreed approval workflow",
+      "Scheduling support"
+    ],
+    "service": "automation"
+  }
 ];
 export const projects = [
  {slug:'studio-luma',title:'Studio Luma',industry:'Beauty & wellness',kind:'salon',colour:'lilac',summary:'A calmer booking journey for a fictional beauty studio.',scope:['Website design','Booking journey','Service content'],problem:'A cluttered homepage made treatments difficult to compare and the appointment information hard to find.',solution:'A clear treatment menu, readable service details and a visible booking action give visitors a simpler path to the information they need.'},
