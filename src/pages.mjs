@@ -101,16 +101,17 @@ function blogCard(p){return `<article class="blog-card" data-blog-category="${es
 function navigation(path){return `<a class="skip-link" href="#main">Skip to content</a><div class="header-wrap wrap"><header class="site-header"><a class="logo" href="/" aria-label="ARA Agency home"><b>a.r.a</b><span>AGENCY</span></a><nav class="desktop-nav" aria-label="Main navigation"><a class="nav-link" href="/" ${path==='/'?'aria-current="page"':''}>Home</a><details class="nav-services"><summary>Services</summary><div class="nav-dropdown"><a href="/services">Explore all services</a>${services.map(s=>`<a href="/services/${s.slug}">${esc(s.short)}</a>`).join('')}</div></details>${[['/work','Work'],['/pricing','Pricing'],['/blog','Blog'],['/about','About']].map(([url,text])=>`<a class="nav-link" href="${url}" ${path.startsWith(url)?'aria-current="page"':''}>${text}</a>`).join('')}</nav>${button('Get a quote','/contact','secondary header-cta')}<button class="mobile-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">${icon('menu')}</button></header><nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">${[['/','Home'],['/services','Services'],['/services/seo','SEO'],['/services/geo','GEO & AI search'],['/work','Work'],['/blog','Blog'],['/about','About'],['/pricing','Pricing'],['/website-review','Free website review']].map(([url,text])=>`<a href="${url}">${text}</a>`).join('')}</nav></div>`;}
 function footer(){return `<footer class="site-footer wrap"><div class="footer-top"><div class="footer-brand"><a class="logo" href="/" aria-label="ARA Agency home"><b>a.r.a</b><span>AGENCY</span></a></div><div class="footer-col"><strong>What we do</strong>${services.slice(0,5).map(s=>`<a href="/services/${s.slug}">${esc(s.short)}</a>`).join('')}</div><div class="footer-col"><strong>Explore</strong><a href="/work">Our work</a><a href="/blog">The blog</a><a href="/about">About ARA</a><a href="/pricing">Pricing</a><a href="/contact">Contact</a></div><div class="footer-col"><strong>Let’s build something</strong><a href="/website-review">Free website review</a><span>South Africa</span><span>New Zealand</span><a href="${phoneHref}">${businessPhone}</a><a href="${whatsappHref('Hi Amy, I’d like to enquire about ARA Digital.')}">WhatsApp Amy</a></div></div><div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} ARA Agency. All rights reserved.</span><div><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div></footer>`;}
 const featuredDemos = [
-  { ...liveDemos.find(demo => demo.name === 'Shodo Civils'), detail: 'Put capabilities and project experience in front of buyers.', alt: 'Shodo Civils crew handling a large pipe on site' },
-  { ...liveDemos.find(demo => demo.name === 'Kerk Projects'), detail: 'Show the finish and make it easy to ask for a quote.', alt: 'Contemporary house exterior and paved driveway from the Kerk Projects demo' },
-  { ...liveDemos.find(demo => demo.name === 'Maxco Truss Systems'), detail: 'Help customers choose a roofing service before enquiring.', alt: 'Timber roof structure from the Maxco Truss Systems demo' },
+  { ...liveDemos.find(demo => demo.name === 'Olympus Manor Estate'), image: 'https://www.olympusmanor.co.za/data/files/20241108_100347.jpg', detail: 'Venue discovery and event enquiries' },
+  { ...liveDemos.find(demo => demo.name === 'RoofCraft NZ'), image: workCovers['RoofCraft NZ'], detail: 'Roofing services, project galleries and quote requests' },
+  { ...liveDemos.find(demo => demo.name === 'Motionly'), image: workCovers.Motionly, detail: 'A portfolio for a creative studio' },
 ];
 
-function featuredDemo(demo, index) {
+function featuredDemo(demo) {
   return `<a class="featured-demo" href="${esc(demo.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(demo.name)} demo (opens in a new tab)">
-    <div class="featured-demo-visual"><img src="${esc(workCovers[demo.name])}" alt="${esc(demo.alt)}" width="800" height="500" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}></div>
+    <div class="featured-demo-visual"><img src="${esc(demo.image)}" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
     <div class="featured-demo-info">
-      <div><span>${esc(demo.industry)} · Redesign concept</span><h2>${esc(demo.name)}</h2><p>${esc(demo.detail)}</p><span class="demo-open">View live demo <span aria-hidden="true">↗</span></span></div>
+      <div><span class="demo-type">${esc(demo.type)}</span><h3>${esc(demo.name)}</h3><p>${esc(demo.detail)}</p></div>
+      <span class="featured-demo-arrow" aria-hidden="true">↗</span>
     </div>
   </a>`;
 }
@@ -140,36 +141,31 @@ function home(posts) {
     { title: 'Follow up with less admin', description: 'Give new enquiries a clear next step and reduce the manual work that comes with chasing them.', link: '/services/automation', action: 'Explore automation' },
   ];
   return `<div class="ara-home">
-    <div class="home-stage redesign-stage">
-      <section class="wrap redesign-intro" aria-labelledby="redesign-title">
-        <h1 id="redesign-title">Website redesigns for Gauteng trades.</h1>
-        <p>Give customers a clear view of your services, your best work and how to get a quote.</p>
-        <div class="actions">${button('See the redesign package', '#redesign-package')}${button('WhatsApp Amy', whatsappHref('Hi Amy, I’d like to talk about redesigning my website.'), 'ghost')}</div>
-      </section>
-      <section class="wrap redesign-work" id="selected-work" aria-label="Live website redesign demos">
-        <div class="featured-demos">${featuredDemos.map(featuredDemo).join('')}</div>
-        <a class="text-link all-demo-link" href="/work#live-demos">See all website demos <span aria-hidden="true">↗</span></a>
-      </section>
-    </div>
+    <div class="home-stage"><section class="wrap editorial-hero">
+      ${photo('creative', { className: 'editorial-hero-photo', eager: true, sizes: '100vw' })}
+      <div class="hero-copy">
+        <h1>Make it easier for customers to <em>choose you.</em></h1>
+        <p>ARA helps businesses in South Africa and New Zealand get found, earn trust and turn interest into enquiries.</p>
+        <div class="actions">${button('Discuss your project', '/contact')}${button('See our work', '#selected-work', 'ghost')}</div>
+      </div>
+    </section></div>
 
-    ${redesignOffer()}
+    <section class="section wrap" id="selected-work" aria-labelledby="selected-work-heading">
+      <div class="section-heading"><div><h2 id="selected-work-heading">See the work in action</h2><p>Explore live website concepts and studio work.</p></div>${button('View all demos', '/work#live-demos', 'secondary')}</div>
+      <div class="featured-demos">${featuredDemos.map(featuredDemo).join('')}</div>
+    </section>
 
     <section class="section home-priorities"><div class="wrap">
       <div class="section-heading"><div><h2>Where we can help</h2></div>${button('Explore all services', '/services', 'secondary')}</div>
       <div class="priority-grid">${priorities.map(({title, description, link, action}) => `<article class="home-priority"><h3>${esc(title)}</h3><p>${esc(description)}</p><a class="text-link" href="${esc(link)}">${esc(action)} <span aria-hidden="true">↗</span></a></article>`).join('')}</div>
     </div></section>
 
-    <section class="section wrap home-founder" aria-labelledby="meet-amy-heading">
-      <div><h2 id="meet-amy-heading">Meet Amy Nell</h2><p>I founded ARA to help small businesses show what they do and make enquiries easier to handle.</p>${button('About ARA', '/about', 'secondary')}</div>
-      <div class="founder-next"><h3>How a project starts</h3><ol><li>Tell us about your business and what you want to improve.</li><li>We agree on the scope, timing and what to measure.</li><li>We deliver the work and review what to improve next.</li></ol></div>
-    </section>
-
     ${posts.length ? `<section class="section section-tint"><div class="wrap"><div class="section-heading"><div><h2>Insights for business owners</h2></div>${button('Explore the blog', '/blog', 'secondary')}</div><div class="blog-grid">${posts.slice(0, 3).map(blogCard).join('')}</div></div></section>` : ''}
 
     <section class="dark-band home-next"><div class="wrap">
-      <h2>Ready to discuss your redesign?</h2>
-      <p>Send Amy your current website link or tell her about the business you’re building.</p>
-      <div class="actions">${button('Message Amy on WhatsApp', whatsappHref('Hi Amy, I’m interested in a website redesign.'), 'white')}${button('Request a free website review', '/website-review', 'secondary')}</div>
+      <h2>What would you like to improve first?</h2>
+      <p>Start with a project enquiry or a free website review.</p>
+      <div class="actions">${button('Discuss your project', '/contact', 'white')}${button('Request a free website review', '/website-review', 'secondary')}</div>
     </div></section>
   </div>`;
 }
@@ -222,7 +218,7 @@ function serviceCaseStudies(service) {
   </section>`;
 }
 
-function servicePage(s){let demo=s.slug==='web-design'?comparison():s.slug==='social-media'?calendar():s.slug==='automation'?automation():'';return `<div class="wrap">${crumb(s.short,'Services')}<div class="intro-split service-intro">${intro(s.short,s.intro,s.description,`<div class="actions">${button('Let’s talk about your business','/contact?service='+s.slug)}${button('Request a website review','/website-review','secondary')}</div>`)}<figure class="service-photo">${photo(servicePhotos[s.slug] || 'collaboration',{eager:true,sizes:'(max-width: 620px) calc(100vw - 36px), (max-width: 850px) 40vw, 45vw'})}<figcaption>${icon(s.icon)}<span>${esc(s.short)}. Built around your business.</span></figcaption></figure></div><section class="section"><div class="section-heading"><div>${label('Built around your business')}<h2>What we can work on.</h2></div><p>Your proposal defines the deliverables, priorities and measures that fit your business.</p></div><div class="features-grid">${s.items.map(x=>`<div class="feature-item">${icon('check')}<span>${esc(x)}</span></div>`).join('')}</div></section>${demo?`<section class="section"><div class="section-heading"><div>${label('Explore the experience')}<h2>See the thinking in action.</h2></div></div>${demo}</section>`:''}${s.slug === 'web-design' ? `<section class="section"><div class="section-heading"><div><h2>Explore live website demos</h2></div>${button('View live demos', '/work#live-demos', 'secondary')}</div></section>` : ''}${serviceCaseStudies(s)}<section class="section"><div class="split"><div>${label('A practical first step')}<h2>Start with where<br>you are today.</h2><p>We review your current presence, understand your goals and agree a sensible scope. You will know what is included before the work begins.</p>${button('Start a conversation','/contact?service='+s.slug,'secondary')}</div><div>${faqBlock([s.faq,...faqs.slice(1,3)])}</div></div></section></div>${cta()}`;}
+function servicePage(s){let demo=s.slug==='web-design'?comparison():s.slug==='social-media'?calendar():s.slug==='automation'?automation():'';return `<div class="wrap">${crumb(s.short,'Services')}<div class="intro-split service-intro">${intro(s.short,s.intro,s.description,`<div class="actions">${button('Let’s talk about your business','/contact?service='+s.slug)}${button('Request a website review','/website-review','secondary')}</div>`)}<figure class="service-photo">${photo(servicePhotos[s.slug] || 'collaboration',{eager:true,sizes:'(max-width: 620px) calc(100vw - 36px), (max-width: 850px) 40vw, 45vw'})}<figcaption>${icon(s.icon)}<span>${esc(s.short)}. Built around your business.</span></figcaption></figure></div><section class="section"><div class="section-heading"><div>${label('Built around your business')}<h2>What we can work on.</h2></div><p>Your proposal defines the deliverables, priorities and measures that fit your business.</p></div><div class="features-grid">${s.items.map(x=>`<div class="feature-item">${icon('check')}<span>${esc(x)}</span></div>`).join('')}</div></section>${demo?`<section class="section"><div class="section-heading"><div>${label('Explore the experience')}<h2>See the thinking in action.</h2></div></div>${demo}</section>`:''}${s.slug === 'web-design' ? `<section class="section"><div class="section-heading"><div><h2>Explore live website demos</h2></div>${button('View live demos', '/work#live-demos', 'secondary')}</div></section>` : ''}${serviceCaseStudies(s)}<section class="section"><div class="split"><div>${label('A practical first step')}<h2>Start with where<br>you are today.</h2><p>We review your current presence, understand your goals and agree a sensible scope. You will know what is included before the work begins.</p>${button('Start a conversation','/contact?service='+s.slug,'secondary')}</div><div>${faqBlock([s.faq,...faqs.slice(1,3)])}</div></div></section></div>${s.slug === 'web-design' ? redesignOffer() : ''}${cta()}`;}
 function whatsappEnquiry(review) {
   const message = review ? 'Hi Amy, I’d like a review of my website.' : 'Hi Amy, I’d like to discuss a project.';
   return `<form class="form-card glass whatsapp-enquiry" action="${whatsappBase}" method="get" data-message="${esc(message)}">
@@ -265,7 +261,7 @@ const legal=(privacy)=>`<div class="wrap legal">${crumb(privacy?'Privacy':'Terms
  ]).map(([h,p])=>`<section><h2>${h}</h2><p>${p}</p></section>`).join('')}</div>`;
 export const publicPaths=posts=>['/','/services',...services.map(s=>'/services/'+s.slug),'/work',...projects.map(p=>'/work/'+p.slug),...caseStudies.map(study=>'/work/'+study.slug),'/about','/pricing','/contact','/website-review','/blog',...posts.map(p=>'/blog/'+p.slug),'/privacy','/terms'];
 export function render(path,posts){let content,title,description,schemaExtra=[];let status=200;const service=services.find(s=>path==='/services/'+s.slug),post=posts.find(p=>path==='/blog/'+p.slug),project=projects.find(p=>path==='/work/'+p.slug),caseStudy=caseStudies.find(study=>path==='/work/'+study.slug);
- if(path==='/'){content=home(posts);title='Website Redesign for Gauteng Trades & Service Businesses';description='Explore live website redesign demos for Gauteng trades and service businesses. See what the ARA Business Website package includes and enquire directly with Amy.';}
+ if(path==='/'){content=home(posts);title='Digital Marketing Agency for South Africa & New Zealand';description='ARA is an independent digital marketing agency helping businesses get found, build trust and generate enquiries through SEO, branding, websites and automation.';}
  else if(service){content=servicePage(service);title=service.name;description=service.description;schemaExtra.push({'@type':'Service',name:service.name,description:service.description,provider:{'@id':site.origin+'/#organization'},areaServed:site.markets.map(name=>({'@type':'Country',name}))});}
  else if(path==='/services'){title='Our services';description='SEO and GEO at the centre, supported by website design, social media, branding and automation.';content=`<div class="wrap">${crumb('Services')}<div class="intro-split service-intro">${intro('A connected approach','Be found.<br>Look the part.<br>Work smarter.',description)}<figure class="service-photo">${photo('collaboration',{eager:true,sizes:'(max-width: 620px) calc(100vw - 36px), (max-width: 850px) 40vw, 45vw'})}<figcaption>${icon('shape')}<span>One connected digital presence.</span></figcaption></figure></div><section class="section" style="padding-top:10px"><div class="service-grid">${services.map(serviceCard).join('')}</div></section></div>${cta()}`;}
  else if(path==='/blog'){title='The ARA Blog';description='Practical guides to SEO, GEO, website design and digital growth for businesses in South Africa and New Zealand.';content=blogIndex(posts);schemaExtra.push({'@type':'Blog',name:'The ARA Blog',url:site.origin+'/blog'});}
