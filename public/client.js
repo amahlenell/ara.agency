@@ -41,6 +41,15 @@
   let category='all';const search=document.querySelector('#blog-search');
   function filterBlog(){const term=(search?.value||'').trim().toLowerCase();let count=0;document.querySelectorAll('[data-blog-category]').forEach(card=>{const show=(category==='all'||card.dataset.blogCategory===category)&&card.dataset.blogSearch.includes(term);card.hidden=!show;if(show)count++;});const empty=document.querySelector('#blog-empty');if(empty)empty.hidden=count!==0;const counter=document.querySelector('#blog-count');if(counter)counter.textContent=count+' article'+(count===1?'':'s');}
   search?.addEventListener('input',filterBlog);document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;document.querySelectorAll('[data-category]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});filterBlog();}));
+  document.querySelectorAll('.whatsapp-enquiry').forEach(form=>{
+    form.addEventListener('submit', ()=>{
+      const details = Array.from(form.querySelectorAll('[data-enquiry-field]'))
+        .map(field => [field.dataset.enquiryField, field.value.trim()])
+        .filter(([, value]) => value);
+      form.elements.text.value = [form.dataset.message, ...details.map(([label, value]) => label + ': ' + value)].join('\n');
+    });
+  });
+
   document.querySelectorAll('.enquiry-form').forEach(form=>{
     const chosen=new URLSearchParams(location.search).get('service');if(chosen&&form.elements.service&&[...form.elements.service.options].some(o=>o.value===chosen))form.elements.service.value=chosen;
     const started=Date.now();let idempotency=crypto.randomUUID();
